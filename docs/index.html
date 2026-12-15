@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SLP-CIR · M3 五艇故障接管</title>
+  <link rel="stylesheet" href="slp-replay.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body>
+  <header><h1>SLP-CIR <span>多 AUV 覆盖恢复</span></h1><strong>M3 · 5 AUVs · Seed 114</strong></header>
+  <main>
+    <section class="viewer">
+      <div class="cameras">
+        <b id="source">归档回放</b>
+        <button data-view="perspective">三维全景</button>
+        <button data-view="top">俯视</button>
+        <button data-view="follow" title="点击场景中的艇进行选择">跟随选艇</button>
+      </div>
+      <canvas id="missionScene3d" aria-label="M3 水下任务区域"></canvas>
+      <p id="sceneStatus" role="status" hidden></p>
+      <section id="slpTrialControls" class="slp-trial-controls" aria-labelledby="slpTrialTitle" hidden>
+        <h3 id="slpTrialTitle">自定义故障试验</h3>
+        <form id="slpTrialForm">
+          <div class="slp-trial-field">
+            <label for="slpTrialBoat">故障艇</label>
+            <select id="slpTrialBoat">
+              <option value="auv-01">AUV-01</option>
+              <option value="auv-02">AUV-02</option>
+              <option value="auv-03" selected>AUV-03</option>
+              <option value="auv-04">AUV-04</option>
+              <option value="auv-05">AUV-05</option>
+            </select>
+          </div>
+          <div class="slp-trial-field">
+            <label for="slpTrialTime">故障时刻（仿真秒）</label>
+            <input id="slpTrialTime" type="number" min="0" max="23129.5" step="0.5" value="20" aria-describedby="slpTrialInputError" required>
+          </div>
+          <div class="slp-trial-actions">
+            <button id="slpTrialUseCurrent" type="button" class="secondary-button" disabled>取当前时刻</button>
+            <button id="slpTrialSubmit" type="submit" class="primary-button">运行试验</button>
+            <button id="slpTrialReset" type="button" class="secondary-button" title="停止本次试验并回到起始状态" disabled>复位试验</button>
+          </div>
+          <p id="slpTrialInputError" class="slp-trial-input-error" role="alert" hidden></p>
+        </form>
+        <p id="slpTrialStatus" class="slp-trial-status" role="status"></p>
+        <div class="slp-trial-actions">
+          <button id="slpTrialRefresh" type="button" class="secondary-button" hidden>载入已算轨迹</button>
+          <button id="slpTrialCancel" type="button" class="secondary-button" hidden>停止计算</button>
+          <button id="slpTrialArchive" type="button" class="secondary-button" hidden>原始回放</button>
+        </div>
+      </section>
+      <p id="localHint">如需自定义故障艇和故障时刻，请下载项目并按 README 启动本地仿真。</p>
+    </section>
+    <aside id="slpReplayPanel" class="slp-replay-panel" aria-labelledby="slpReplayTitle">
+      <h3 id="slpReplayTitle">SLP-CIR 故障接管</h3>
+      <p id="slpReplayLoad" class="slp-replay-load" role="status"></p>
+      <button id="slpReplayRetry" type="button" class="secondary-button" hidden>重试</button>
+      <div id="slpReplayContent" hidden>
+        <div class="slp-replay-toolbar">
+          <button id="slpReplayPlay" type="button" class="primary-button">播放</button>
+          <button id="slpReplayNext" type="button" class="secondary-button">下一事件</button>
+          <button id="slpReplayReset" type="button" class="icon-button" aria-label="回到起点" title="回到起点">↺</button>
+          <label>倍率<select id="slpReplaySpeed">
+            <option value="1">1×</option><option value="32">32×</option>
+            <option value="128" selected>128×</option><option value="512">512×</option>
+          </select></label>
+        </div>
+        <label class="slp-replay-scrubber">
+          <span>回放时间 <output id="slpReplayTime"></output></span>
+          <input id="slpReplaySeek" type="range" step="0.001">
+        </label>
+        <dl class="slp-replay-metrics">
+          <div><dt>全图覆盖率</dt><dd id="slpReplayCoverage"></dd></div>
+          <div><dt>故障区残余</dt><dd id="slpReplayResidual"></dd></div>
+        </dl>
+        <ul id="slpReplayEvents" class="slp-replay-events" aria-label="故障接管关键事件"></ul>
+        <p id="slpReplayEventDetail" class="slp-replay-detail"></p>
+        <p id="slpReplayProtocol" class="slp-replay-protocol"></p>
+        <ul class="slp-replay-legend" aria-label="回放图例">
+          <li><i class="slp-covered"></i>已覆盖</li><li><i class="slp-fault"></i>故障残余</li>
+          <li><i class="slp-repair"></i>接管轨迹</li><li><i class="slp-link"></i>报文示意</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+  <script src="slp-replay.js"></script>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>

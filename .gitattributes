@@ -1,0 +1,3 @@
+* text=auto eol=lf
+data/*.json -text
+docs/artifacts/*.json -text
