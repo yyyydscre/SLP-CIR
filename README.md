@@ -1,10 +1,12 @@
 # SLP-CIR | Multi-AUV coverage recovery
 
+[Open the interactive 3D replay · 在线三维回放](https://yyyydscre.github.io/SLP-CIR/) · [Download the simulator · v1.0.0](https://github.com/yyyydscre/SLP-CIR/archive/refs/tags/v1.0.0.zip)
+
 This repository accompanies the M3 case study with five autonomous underwater vehicles and random seed 114. The interactive 3D viewer shows a planar coverage mission at a fixed operating depth. Follow the acoustic exchange, task handover and subsequent coverage of the residual area, or run a new single-vehicle fault locally.
 
 ## Explore the recorded run
 
-From the repository root, start a static server and open [the replay](http://127.0.0.1:8000/) in a WebGL browser. The `docs` directory includes the viewer, its Three.js dependencies and the recorded data. The simulation dependencies are only needed for new trials.
+To view the recording locally, start a static server from the repository root and open [the replay](http://127.0.0.1:8000/) in a WebGL browser. The `docs` directory includes the viewer, its Three.js dependencies and the recorded data. The simulation dependencies are only needed for new trials.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
